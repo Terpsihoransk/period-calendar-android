@@ -34,6 +34,18 @@ class DayRepository(
         }
     }
 
+    /** Пакетное сохранение: несколько дней за одну операцию. */
+    suspend fun saveAll(records: List<DayRecord>) {
+        if (records.isEmpty()) return
+        val now = System.currentTimeMillis()
+        val entities = records.filter { !it.isEmpty }.map { it.toEntity(now) }
+        val emptyDates = records.filter { it.isEmpty }.map { it.date.toEpochDay() }
+
+        if (entities.isNotEmpty()) dao.upsertAll(entities)
+        emptyDates.forEach { dao.softDelete(it, now) }
+        onLocalChange()
+    }
+
     suspend fun delete(date: LocalDate) {
         dao.softDelete(date.toEpochDay(), System.currentTimeMillis())
         onLocalChange()

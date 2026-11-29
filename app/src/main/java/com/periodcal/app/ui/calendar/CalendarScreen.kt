@@ -43,6 +43,7 @@ import com.periodcal.app.R
 import com.periodcal.app.domain.DayRecord
 import com.periodcal.app.domain.Prediction
 import com.periodcal.app.domain.Symptom
+import com.periodcal.app.domain.periodRun
 import com.periodcal.app.ui.AppUiState
 import com.periodcal.app.util.formatDayMonth
 import com.periodcal.app.util.pluralDays
@@ -58,8 +59,9 @@ fun CalendarScreen(
     onNextMonth: () -> Unit,
     onToday: () -> Unit,
     onSelectDate: (LocalDate?) -> Unit,
-    onSaveRecord: (DayRecord) -> Unit,
+    onSaveRecord: (DayRecord, Boolean) -> Unit,
     onDeleteRecord: (LocalDate) -> Unit,
+    onRemovePeriodRun: (LocalDate) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
@@ -107,13 +109,23 @@ fun CalendarScreen(
         DayEditorSheet(
             date = date,
             record = state.records[date],
+            averagePeriodLength = state.prediction.stats.averagePeriodLength,
+            previousDayIsPeriod = state.records[date.minusDays(1)]?.isPeriod == true,
+            periodRunDays = periodRun(
+                date,
+                state.records.values.filter { it.isPeriod }.map { it.date }.toSet(),
+            ).size,
             onDismiss = { onSelectDate(null) },
-            onSave = {
-                onSaveRecord(it)
+            onSave = { record, autoFill ->
+                onSaveRecord(record, autoFill)
                 onSelectDate(null)
             },
             onDelete = {
                 onDeleteRecord(date)
+                onSelectDate(null)
+            },
+            onRemovePeriodRun = {
+                onRemovePeriodRun(date)
                 onSelectDate(null)
             },
             sheetState = sheetState,

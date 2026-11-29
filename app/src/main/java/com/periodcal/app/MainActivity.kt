@@ -146,6 +146,7 @@ private fun PeriodCalendarRoot(
                     onSelectDate = viewModel::selectDate,
                     onSaveRecord = viewModel::saveRecord,
                     onDeleteRecord = viewModel::deleteRecord,
+                    onRemovePeriodRun = viewModel::removePeriodRun,
                 )
                 Tab.STATS -> StatsScreen(state = state)
                 Tab.SETTINGS -> SettingsScreen(

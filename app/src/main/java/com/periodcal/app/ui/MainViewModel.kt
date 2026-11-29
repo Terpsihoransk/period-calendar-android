@@ -12,6 +12,8 @@ import com.periodcal.app.domain.CyclePredictor
 import com.periodcal.app.domain.DayRecord
 import com.periodcal.app.domain.Flow
 import com.periodcal.app.domain.Prediction
+import com.periodcal.app.domain.autoFillPeriod
+import com.periodcal.app.domain.periodRun
 import com.periodcal.app.drive.friendlySyncError
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -160,8 +162,46 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun saveRecord(record: DayRecord) {
-        viewModelScope.launch { dayRepository.save(record) }
+    fun saveRecord(record: DayRecord, autoFill: Boolean = false) {
+        viewModelScope.launch {
+            val snapshot = state.value
+            val periodDays = snapshot.records.values
+                .asSequence()
+                .filter { it.isPeriod }
+                .map { it.date }
+                .toSet()
+            val previouslyPeriod = snapshot.records[record.date]?.isPeriod == true
+            val startsNewRun = record.isPeriod && !previouslyPeriod &&
+                record.date.minusDays(1) !in periodDays
+
+            dayRepository.save(record)
+
+            if (autoFill && startsNewRun) {
+                val filled = autoFillPeriod(
+                    records = snapshot.records + (record.date to record),
+                    start = record.date,
+                    length = snapshot.prediction.stats.averagePeriodLength,
+                )
+                dayRepository.saveAll(filled)
+            }
+        }
+    }
+
+    /** Снимает отметку менструации со всего непрерывного отрезка, сохраняя заметки и симптомы. */
+    fun removePeriodRun(date: LocalDate) {
+        viewModelScope.launch {
+            val records = state.value.records
+            val periodDays = records.values
+                .asSequence()
+                .filter { it.isPeriod }
+                .map { it.date }
+                .toSet()
+            periodRun(date, periodDays).forEach { day ->
+                records[day]?.let { record ->
+                    dayRepository.save(record.copy(isPeriod = false, flow = null))
+                }
+            }
+        }
     }
 
     fun deleteRecord(date: LocalDate) {

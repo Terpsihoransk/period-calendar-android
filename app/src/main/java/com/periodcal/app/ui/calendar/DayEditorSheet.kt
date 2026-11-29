@@ -60,9 +60,13 @@ import java.util.Locale
 fun DayEditorSheet(
     date: LocalDate,
     record: DayRecord?,
+    averagePeriodLength: Int,
+    previousDayIsPeriod: Boolean,
+    periodRunDays: Int,
     onDismiss: () -> Unit,
-    onSave: (DayRecord) -> Unit,
+    onSave: (DayRecord, Boolean) -> Unit,
     onDelete: () -> Unit,
+    onRemovePeriodRun: () -> Unit,
     sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
 ) {
     var isPeriod by remember(date) { mutableStateOf(record?.isPeriod == true) }
@@ -76,7 +80,12 @@ fun DayEditorSheet(
                 ?: "",
         )
     }
+    var autoFill by remember(date) { mutableStateOf(true) }
     var showDeleteDialog by remember { mutableStateOf(false) }
+    var showRemoveRunDialog by remember { mutableStateOf(false) }
+
+    val initiallyPeriod = record?.isPeriod == true
+    val showAutoFill = isPeriod && !initiallyPeriod && !previousDayIsPeriod && averagePeriodLength > 1
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -107,6 +116,31 @@ fun DayEditorSheet(
                 checked = isPeriod,
                 onCheckedChange = { isPeriod = it },
             )
+
+            if (showAutoFill) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp, start = 4.dp, end = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(
+                                R.string.auto_fill_period,
+                                averagePeriodLength - 1,
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        Text(
+                            text = stringResource(R.string.auto_fill_period_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(checked = autoFill, onCheckedChange = { autoFill = it })
+                }
+            }
 
             if (isPeriod) {
                 Spacer(Modifier.height(12.dp))
@@ -231,11 +265,24 @@ fun DayEditorSheet(
                                 .toDoubleOrNull()
                                 ?.takeIf { it in 30.0..45.0 },
                         ),
+                        autoFill && showAutoFill,
                     )
                 },
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.save))
+            }
+
+            if (periodRunDays > 0) {
+                TextButton(
+                    onClick = { showRemoveRunDialog = true },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = stringResource(R.string.remove_period_run, periodRunDays),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
             }
 
             if (record != null) {
@@ -269,6 +316,33 @@ fun DayEditorSheet(
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteDialog = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
+        )
+    }
+
+    if (showRemoveRunDialog) {
+        AlertDialog(
+            onDismissRequest = { showRemoveRunDialog = false },
+            title = { Text(stringResource(R.string.remove_period_run_confirm_title)) },
+            text = {
+                Text(
+                    stringResource(R.string.remove_period_run_confirm_text, periodRunDays),
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showRemoveRunDialog = false
+                        onRemovePeriodRun()
+                    },
+                ) {
+                    Text(stringResource(R.string.remove_period_run_action))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showRemoveRunDialog = false }) {
                     Text(stringResource(R.string.cancel))
                 }
             },

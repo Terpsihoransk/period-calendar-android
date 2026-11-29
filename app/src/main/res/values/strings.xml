@@ -20,6 +20,12 @@
 
     <string name="day_details">Запись дня</string>
     <string name="period_toggle">Менструация</string>
+    <string name="auto_fill_period">Отметить ещё %1$d дн.</string>
+    <string name="auto_fill_period_hint">Средняя длительность менструации</string>
+    <string name="remove_period_run">Снять отметку менструации (%1$d дн.)</string>
+    <string name="remove_period_run_confirm_title">Снять отметку?</string>
+    <string name="remove_period_run_confirm_text">Отметка будет снята с %1$d дн. Заметки, настроение и симптомы сохранятся.</string>
+    <string name="remove_period_run_action">Снять</string>
     <string name="flow">Интенсивность</string>
     <string name="flow_light">Слабые</string>
     <string name="flow_medium">Средние</string>
