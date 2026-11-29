@@ -1,0 +1,6 @@
+# Client ID веб-клиента OAuth из Google Cloud Console.
+# Скопируйте файл в config.properties и заполните.
+# Подробности: docs/GOOGLE_SETUP.md
+#
+# ВАЖНО: это Client ID типа "Web application", а не "Android".
+WEB_CLIENT_ID=

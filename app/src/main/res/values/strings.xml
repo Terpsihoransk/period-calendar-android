@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Календарь цикла</string>
+
+    <string name="calendar_title">Мой цикл</string>
+    <string name="previous_month">Предыдущий месяц</string>
+    <string name="next_month">Следующий месяц</string>
+    <string name="today">Сегодня</string>
+
+    <string name="legend_period">Менструация</string>
+    <string name="legend_predicted">Прогноз</string>
+    <string name="legend_ovulation">Овуляция</string>
+    <string name="legend_fertile">Фертильные дни</string>
+
+    <string name="cycle_day">День цикла</string>
+    <string name="days_to_period">До менструации</string>
+    <string name="no_data_title">Отметьте первый день менструации</string>
+    <string name="no_data_text">Нажмите на день в календаре и включите «Менструация» — приложение рассчитает цикл и прогноз.</string>
+    <string name="prediction_disclaimer">Прогноз расчётный и не заменяет консультацию врача.</string>
+
+    <string name="day_details">Запись дня</string>
+    <string name="period_toggle">Менструация</string>
+    <string name="flow">Интенсивность</string>
+    <string name="flow_light">Слабые</string>
+    <string name="flow_medium">Средние</string>
+    <string name="flow_heavy">Обильные</string>
+    <string name="mood">Настроение</string>
+    <string name="mood_1">Плохо</string>
+    <string name="mood_2">Так себе</string>
+    <string name="mood_3">Нормально</string>
+    <string name="mood_4">Хорошо</string>
+    <string name="mood_5">Отлично</string>
+    <string name="symptoms">Симптомы</string>
+    <string name="note">Заметка</string>
+    <string name="note_hint">Как прошёл день?</string>
+    <string name="temperature">Базальная температура</string>
+    <string name="temperature_hint">36,6</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="delete_record">Удалить запись</string>
+    <string name="delete_confirm_title">Удалить запись?</string>
+    <string name="delete_confirm_text">Данные за этот день будут удалены.</string>
+
+    <string name="symptom_cramps">Спазмы</string>
+    <string name="symptom_headache">Головная боль</string>
+    <string name="symptom_backache">Боль в спине</string>
+    <string name="symptom_bloating">Вздутие</string>
+    <string name="symptom_acne">Высыпания</string>
+    <string name="symptom_fatigue">Усталость</string>
+    <string name="symptom_nausea">Тошнота</string>
+    <string name="symptom_breast">Грудь</string>
+    <string name="symptom_insomnia">Бессонница</string>
+    <string name="symptom_cravings">Тяга к сладкому</string>
+
+    <string name="stats_title">Статистика</string>
+    <string name="stat_avg_cycle">Средний цикл</string>
+    <string name="stat_avg_period">Средняя менструация</string>
+    <string name="stat_variability">Колебание</string>
+    <string name="stat_cycles">Записано циклов</string>
+    <string name="stat_days">%1$d дн.</string>
+    <string name="stat_plus_minus">± %1$s дн.</string>
+    <string name="chart_title">Длина циклов</string>
+    <string name="chart_empty">Пока нет завершённых циклов</string>
+    <string name="cycle_history">История циклов</string>
+    <string name="cycle_ongoing">текущий</string>
+    <string name="stats_estimate_hint">Прогноз уточнится после 3 циклов.</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_cycle_section">Параметры цикла</string>
+    <string name="settings_cycle_length">Длина цикла</string>
+    <string name="settings_period_length">Менструация</string>
+    <string name="settings_cycle_hint">Используется, пока не накоплена статистика.</string>
+    <string name="settings_reminders">Напоминания</string>
+    <string name="settings_reminders_enabled">Напоминать о менструации</string>
+    <string name="settings_alert_before">За сколько дней</string>
+    <string name="settings_daily_log">Ежедневная запись</string>
+    <string name="settings_reminder_time">Время напоминания</string>
+    <string name="settings_data">Данные</string>
+    <string name="settings_export">Экспорт в файл</string>
+    <string name="settings_import">Импорт из файла</string>
+    <string name="settings_export_empty">Нет данных для экспорта</string>
+    <string name="settings_import_error">Не удалось прочитать файл</string>
+    <string name="settings_import_success">Импортировано записей: %1$d</string>
+    <string name="settings_clear">Удалить все данные</string>
+    <string name="settings_clear_confirm">Удалить все записи? Это действие необратимо.</string>
+    <string name="settings_theme">Тема</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="settings_account">Аккаунт и синхронизация</string>
+    <string name="sync_description">Войдите, чтобы хранить записи в Google Drive и открывать их на других устройствах.</string>
+    <string name="sync_sign_in">Войти через Google</string>
+    <string name="sync_signing_in">Вход…</string>
+    <string name="sync_sign_out">Выйти</string>
+    <string name="sync_now">Синхронизировать</string>
+    <string name="sync_in_progress">Синхронизация…</string>
+    <string name="sync_never">Ещё не синхронизировано</string>
+    <string name="sync_last_at">Последняя синхронизация: %1$s</string>
+    <string name="sync_not_configured_title">Синхронизация не настроена</string>
+    <string name="sync_not_configured_text">Укажите WEB_CLIENT_ID в config.properties, включите Google Drive API и добавьте SHA‑1 подписи приложения в Google Cloud Console.</string>
+    <string name="sync_open_console">Открыть Cloud Console</string>
+    <string name="settings_about">О приложении</string>
+    <string name="settings_about_text">Приложение для отслеживания цикла. Данные хранятся на устройстве.</string>
+    <string name="settings_version">Версия %1$s</string>
+</resources>
