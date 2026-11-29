@@ -42,7 +42,7 @@ Android-приложение для отслеживания менструал�
 Требуется JDK 17+ (удобно использовать JBR из Android Studio) и Android SDK с платформой 37.
 
 ```bash
-git clone https://github.com/<ваш-аккаунт>/period-calendar-android.git
+git clone https://github.com/Terpsihoransk/period-calendar-android.git
 cd period-calendar-android
 
 # необязательно: Google-вход и синхронизация
