@@ -22,6 +22,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -87,6 +88,7 @@ fun SettingsScreen(
     val importErrorText = stringResource(R.string.settings_import_error)
     val importSuccessFormat = stringResource(R.string.settings_import_success)
     val exportEmptyText = stringResource(R.string.settings_export_empty)
+    val privacyPolicyUrl = stringResource(R.string.privacy_policy_url)
 
     val createDocument = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/json"),
@@ -308,6 +310,12 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                TextButton(
+                    onClick = { openUrl(context, privacyPolicyUrl) },
+                    contentPadding = PaddingValues(0.dp),
+                ) {
+                    Text(stringResource(R.string.settings_privacy_policy))
+                }
             }
         }
 

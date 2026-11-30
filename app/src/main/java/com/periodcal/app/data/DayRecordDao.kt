@@ -30,9 +30,24 @@ interface DayRecordDao {
     @Upsert
     suspend fun upsertAll(records: List<DayRecordEntity>)
 
-    /** Мягкое удаление: запись должна доехать до сервера при синхронизации. */
-    @Query("UPDATE day_records SET deleted = 1, updatedAt = :updatedAt WHERE date = :date")
+    /**
+     * Мягкое удаление: запись должна доехать до сервера при синхронизации.
+     * Содержимое стирается сразу — надгробию нужны только дата и отметка времени.
+     */
+    @Query(
+        "UPDATE day_records SET deleted = 1, isPeriod = 0, flow = NULL, mood = NULL, " +
+            "symptoms = '', note = '', temperature = NULL, updatedAt = :updatedAt " +
+            "WHERE date = :date",
+    )
     suspend fun softDelete(date: Long, updatedAt: Long)
+
+    /** Удаляет все записи, оставляя пустые надгробия для синхронизации. */
+    @Query(
+        "UPDATE day_records SET deleted = 1, isPeriod = 0, flow = NULL, mood = NULL, " +
+            "symptoms = '', note = '', temperature = NULL, updatedAt = :updatedAt " +
+            "WHERE deleted = 0",
+    )
+    suspend fun softDeleteAll(updatedAt: Long)
 
     @Query("DELETE FROM day_records")
     suspend fun clear()

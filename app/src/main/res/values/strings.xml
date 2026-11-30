@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Календарь цикла</string>
+    <string name="app_name">Мой цикл</string>
 
     <string name="calendar_title">Мой цикл</string>
     <string name="previous_month">Предыдущий месяц</string>
@@ -88,7 +88,7 @@
     <string name="settings_import_error">Не удалось прочитать файл</string>
     <string name="settings_import_success">Импортировано записей: %1$d</string>
     <string name="settings_clear">Удалить все данные</string>
-    <string name="settings_clear_confirm">Удалить все записи? Это действие необратимо.</string>
+    <string name="settings_clear_confirm">Все записи будут удалены с устройства. Если включена синхронизация, они удалятся и из копии в Google Drive при следующей синхронизации. Это действие необратимо.</string>
     <string name="settings_theme">Тема</string>
     <string name="theme_system">Как в системе</string>
     <string name="theme_light">Светлая</string>
@@ -106,6 +106,8 @@
     <string name="sync_not_configured_text">Укажите WEB_CLIENT_ID в config.properties, включите Google Drive API и добавьте SHA‑1 подписи приложения в Google Cloud Console.</string>
     <string name="sync_open_console">Открыть Cloud Console</string>
     <string name="settings_about">О приложении</string>
-    <string name="settings_about_text">Приложение для отслеживания цикла. Данные хранятся на устройстве.</string>
+    <string name="settings_about_text">Приложение для отслеживания цикла. Данные хранятся на устройстве. Прогнозы носят расчётный характер: приложение не является медицинским изделием и не заменяет консультацию врача.</string>
+    <string name="settings_privacy_policy">Политика конфиденциальности</string>
     <string name="settings_version">Версия %1$s</string>
+    <string name="privacy_policy_url" translatable="false">https://github.com/Terpsihoransk/period-calendar-android/blob/main/docs/PRIVACY.md</string>
 </resources>

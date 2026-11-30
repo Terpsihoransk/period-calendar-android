@@ -53,19 +53,38 @@ class DayRepository(
 
     suspend fun getDeleted(): List<DayRecord> = dao.getDeleted().map { it.toDomain() }
 
-    /** Полная локальная замена данных (импорт резервной копии). */
+    /**
+     * Замена данных содержимым резервной копии.
+     *
+     * Записи, которых нет в копии, помечаются удалёнными, а не стираются из БД:
+     * иначе синхронизация вернула бы их с другого устройства.
+     */
     suspend fun replaceAll(records: List<DayRecord>) {
-        dao.clear()
-        dao.upsertAll(
-            records.map { record ->
-                record.toEntity(record.updatedAt.takeIf { it > 0 } ?: System.currentTimeMillis())
-            },
-        )
+        val now = System.currentTimeMillis()
+        val incoming = records.filter { !it.isEmpty }
+        val incomingDates = incoming.mapTo(HashSet()) { it.date.toEpochDay() }
+
+        dao.getAll().forEach { existing ->
+            if (existing.date !in incomingDates) dao.softDelete(existing.date, now)
+        }
+        if (incoming.isNotEmpty()) {
+            dao.upsertAll(
+                incoming.map { record ->
+                    record.toEntity(record.updatedAt.takeIf { it > 0 } ?: now)
+                },
+            )
+        }
         onLocalChange()
     }
 
+    /**
+     * Удаление всех записей.
+     *
+     * Оставляет надгробия, чтобы удаление доехало до Google Drive и данные
+     * не вернулись при следующей синхронизации.
+     */
     suspend fun clear() {
-        dao.clear()
+        dao.softDeleteAll(System.currentTimeMillis())
         onLocalChange()
     }
 }
